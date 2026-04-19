@@ -1,0 +1,3 @@
+<resources>
+    <string name="accessibility_service_description">Privacy Radar monitors when high-risk apps come to the foreground to calculate privacy exposure.</string>
+</resources>

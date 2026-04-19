@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Privacy Firewall</string>
+    <string name="accessibility_service_description">Used to monitor foreground apps for privacy risks and sensitive permission usage.</string>
+</resources>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Invoice Automation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 400px;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .btn-download {
+            background-color: #008CBA;
+        }
+        .btn-download:hover {
+            background-color: #007bb5;
+        }
+        input[type="file"] {
+            margin-bottom: 20px;
+        }
+        .status {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #555;
+        }
+        .hidden {
+            display: none;
+        }
+        .error {
+            color: red;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Invoice Automation App</h1>
+
+    <!-- Display any errors -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="error">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form id="uploadForm" action="/process" method="POST" enctype="multipart/form-data">
+        <input type="file" name="invoices" multiple accept=".pdf" required>
+        <br>
+        <button type="submit" class="btn" id="processBtn" onclick="showProcessing()">Process</button>
+    </form>
+
+    <div id="statusText" class="status hidden">Processing...</div>
+
+    {% if download_ready %}
+        <div id="doneText" class="status" style="color: green;">Done!</div>
+        <a href="/download/{{ zip_filename }}" class="btn btn-download">Download Result</a>
+    {% endif %}
+</div>
+
+<script>
+    function showProcessing() {
+        const fileInput = document.querySelector('input[type="file"]');
+        if (fileInput.files.length > 0) {
+            document.getElementById('processBtn').classList.add('hidden');
+            document.getElementById('statusText').classList.remove('hidden');
+            
+            // Hide previous done text if uploading again
+            const doneText = document.getElementById('doneText');
+            if (doneText) doneText.classList.add('hidden');
+        }
+    }
+</script>
+
+</body>
+</html>

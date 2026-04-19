@@ -1,0 +1,53 @@
+package com.pcos.engine
+
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+
+object RiskEngine {
+    private val permissionWeights = mapOf(
+        android.Manifest.permission.READ_CONTACTS to 20,
+        android.Manifest.permission.READ_EXTERNAL_STORAGE to 15,
+        android.Manifest.permission.READ_MEDIA_IMAGES to 15,
+        android.Manifest.permission.ACCESS_FINE_LOCATION to 25,
+        android.Manifest.permission.ACCESS_COARSE_LOCATION to 15,
+        android.Manifest.permission.CAMERA to 20,
+        android.Manifest.permission.RECORD_AUDIO to 20,
+        android.Manifest.permission.READ_SMS to 30,
+        android.Manifest.permission.READ_CALL_LOG to 30
+    )
+
+    fun calculateRiskScore(context: Context, packageName: String): Int {
+        var score = 0
+        try {
+            val pm = context.packageManager
+            val packageInfo = pm.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS)
+            val requestedPermissions = packageInfo.requestedPermissions ?: return 0
+
+            score += requestedPermissions.size
+
+            for (permission in requestedPermissions) {
+                score += permissionWeights[permission] ?: 0
+            }
+
+            val appInfo = pm.getApplicationInfo(packageName, 0)
+            val isSystemApp = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0
+            if (isSystemApp) {
+                score /= 2
+            }
+
+        } catch (e: PackageManager.NameNotFoundException) {
+            e.printStackTrace()
+        }
+        
+        return score.coerceIn(0, 100)
+    }
+
+    fun getRiskLevel(score: Int): String {
+        return when {
+            score >= 60 -> "High Risk"
+            score in 30..59 -> "Medium Risk"
+            else -> "Low Risk"
+        }
+    }
+}

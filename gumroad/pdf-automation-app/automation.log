@@ -1,0 +1,10 @@
+2026-04-18 12:12:09,162 - INFO - === Starting PDF Invoice Automation Engine ===
+2026-04-18 12:12:09,163 - INFO - Input Directory: C:\Users\Shreyansh\Desktop\gumroad\pdf-automation-app\uploads
+2026-04-18 12:12:09,164 - INFO - Output Directory: C:\Users\Shreyansh\Desktop\gumroad\pdf-automation-app\outputs
+2026-04-18 12:12:09,169 - WARNING - No PDF files found in C:\Users\Shreyansh\Desktop\gumroad\pdf-automation-app\uploads
+2026-04-18 12:12:09,169 - INFO - === Engine Execution Finished ===
+2026-04-18 12:16:28,408 - INFO - === Starting PDF Invoice Automation Engine ===
+2026-04-18 12:16:28,409 - INFO - Input Directory: C:\Users\Shreyansh\Desktop\gumroad\pdf-automation-app\uploads
+2026-04-18 12:16:28,412 - INFO - Output Directory: C:\Users\Shreyansh\Desktop\gumroad\pdf-automation-app\outputs
+2026-04-18 12:16:28,412 - WARNING - No PDF files found in C:\Users\Shreyansh\Desktop\gumroad\pdf-automation-app\uploads
+2026-04-18 12:16:28,413 - INFO - === Engine Execution Finished ===
